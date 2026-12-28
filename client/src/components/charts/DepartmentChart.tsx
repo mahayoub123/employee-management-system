@@ -33,24 +33,24 @@ const DepartmentChart = ({ data }: DepartmentChartProps) => {
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-72 items-center justify-center text-sm text-gray-500">
+      <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-gray-500 sm:h-72">
         No employee department data available.
       </div>
     );
   }
 
   return (
-    <div className="h-72 w-full">
+    <div className="h-64 w-full min-w-0 sm:h-72">
       <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
+        <PieChart margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
           <Pie
             data={chartData}
             dataKey="employees"
             nameKey="name"
             cx="50%"
-            cy="45%"
-            outerRadius={90}
-            innerRadius={48}
+            cy="43%"
+            outerRadius="65%"
+            innerRadius="38%"
             paddingAngle={3}
           >
             {chartData.map((entry, index) => (
@@ -63,7 +63,19 @@ const DepartmentChart = ({ data }: DepartmentChartProps) => {
 
           <Tooltip formatter={(value) => [`${value} employees`, "Employees"]} />
 
-          <Legend verticalAlign="bottom" height={36} />
+          <Legend
+            verticalAlign="bottom"
+            align="center"
+            layout="horizontal"
+            iconType="circle"
+            iconSize={8}
+            wrapperStyle={{
+              fontSize: "11px",
+              paddingTop: "8px",
+              lineHeight: "22px",
+              width: "100%",
+            }}
+          />
         </PieChart>
       </ResponsiveContainer>
     </div>

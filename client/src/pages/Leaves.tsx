@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   CheckCircle2,
@@ -13,6 +13,13 @@ import { getLeaves, reviewLeave } from "../services/leaveService";
 
 import type { LeaveRequest, LeaveStatusFilter } from "../types/leave";
 
+const filters: { value: LeaveStatusFilter; label: string }[] = [
+  { value: "all", label: "All Requests" },
+  { value: "pending", label: "Pending" },
+  { value: "approved", label: "Approved" },
+  { value: "rejected", label: "Rejected" },
+];
+
 const Leaves = () => {
   const [leaves, setLeaves] = useState<LeaveRequest[]>([]);
   const [filter, setFilter] = useState<LeaveStatusFilter>("all");
@@ -23,7 +30,7 @@ const Leaves = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadLeaves = async () => {
+  const loadLeaves = useCallback(async () => {
     setLoading(true);
     setError("");
 
@@ -41,15 +48,14 @@ const Leaves = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     void loadLeaves();
-  }, []);
+  }, [loadLeaves]);
 
   const filteredLeaves = useMemo(() => {
     if (filter === "all") return leaves;
-
     return leaves.filter((leave) => leave.status === filter);
   }, [leaves, filter]);
 
@@ -101,25 +107,35 @@ const Leaves = () => {
     }
   };
 
-  const filters: {
-    value: LeaveStatusFilter;
-    label: string;
-  }[] = [
-    { value: "all", label: "All Requests" },
-    { value: "pending", label: "Pending" },
-    { value: "approved", label: "Approved" },
-    { value: "rejected", label: "Rejected" },
+  const statCards = [
+    {
+      title: "Pending Requests",
+      value: pendingCount,
+      icon: Clock,
+      iconClass: "bg-amber-50 text-amber-600",
+    },
+    {
+      title: "Approved Requests",
+      value: approvedCount,
+      icon: CheckCircle2,
+      iconClass: "bg-green-50 text-green-600",
+    },
+    {
+      title: "Rejected Requests",
+      value: rejectedCount,
+      icon: XCircle,
+      iconClass: "bg-red-50 text-red-600",
+    },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
+    <div className="min-w-0 space-y-5 sm:space-y-6">
+      {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-slate-800 sm:text-2xl">
             Leave Management
           </h1>
-
           <p className="mt-1 text-sm text-slate-500">
             Review and manage employee leave requests.
           </p>
@@ -129,7 +145,7 @@ const Leaves = () => {
           type="button"
           onClick={() => void loadLeaves()}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -138,8 +154,15 @@ const Leaves = () => {
 
       {/* Alerts */}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
+        <div className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between">
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => void loadLeaves()}
+            className="shrink-0 self-start font-semibold underline sm:self-auto"
+          >
+            Try again
+          </button>
         </div>
       )}
 
@@ -150,81 +173,51 @@ const Leaves = () => {
       )}
 
       {/* Statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-slate-500">
-                Pending Requests
-              </p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+        {statCards.map((stat) => {
+          const Icon = stat.icon;
 
-              <h3 className="mt-2 text-3xl font-bold text-slate-800">
-                {pendingCount}
-              </h3>
+          return (
+            <div
+              key={stat.title}
+              className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium text-slate-500">
+                    {stat.title}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold text-slate-800 sm:text-3xl">
+                    {stat.value}
+                  </h3>
+                </div>
+
+                <div className={`rounded-xl p-3 ${stat.iconClass}`}>
+                  <Icon size={22} />
+                </div>
+              </div>
             </div>
-
-            <div className="rounded-xl bg-amber-50 p-3 text-amber-600">
-              <Clock size={23} />
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-slate-500">
-                Approved Requests
-              </p>
-
-              <h3 className="mt-2 text-3xl font-bold text-slate-800">
-                {approvedCount}
-              </h3>
-            </div>
-
-            <div className="rounded-xl bg-green-50 p-3 text-green-600">
-              <CheckCircle2 size={23} />
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-slate-500">
-                Rejected Requests
-              </p>
-
-              <h3 className="mt-2 text-3xl font-bold text-slate-800">
-                {rejectedCount}
-              </h3>
-            </div>
-
-            <div className="rounded-xl bg-red-50 p-3 text-red-600">
-              <XCircle size={23} />
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
-      {/* Requests Section */}
-      <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-        <div className="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+      {/* Requests */}
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <div className="flex flex-col gap-4 border-b border-slate-100 p-4 sm:p-5">
           <div>
             <h2 className="font-bold text-slate-800">Leave Requests</h2>
-
             <p className="mt-1 text-sm text-slate-400">
               {filteredLeaves.length} requests displayed
             </p>
           </div>
 
-          {/* Filters */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-1">
             {filters.map((item) => (
               <button
                 key={item.value}
                 type="button"
                 onClick={() => setFilter(item.value)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${
                   filter === item.value
                     ? "bg-blue-600 text-white"
                     : "bg-slate-100 text-slate-500 hover:bg-slate-200"
@@ -243,10 +236,10 @@ const Leaves = () => {
         />
       </div>
 
-      <div className="flex items-start gap-2 rounded-xl bg-blue-50 p-4 text-sm text-blue-700">
+      {/* Information */}
+      <div className="flex items-start gap-3 rounded-xl bg-blue-50 p-4 text-sm text-blue-700">
         <CalendarDays size={18} className="mt-0.5 shrink-0" />
-
-        <p>
+        <p className="leading-relaxed">
           Only pending requests can be approved or rejected. Once reviewed, the
           request cannot be reviewed again.
         </p>

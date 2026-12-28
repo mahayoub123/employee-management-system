@@ -64,17 +64,18 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           type="button"
           aria-label="Close navigation menu"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity lg:hidden"
         />
       )}
 
+      {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen h-[100dvh] w-[min(18rem,85vw)] flex-col border-r border-gray-200 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:translate-x-0 lg:shadow-none ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Logo */}
-        <div className="flex h-16 items-center justify-between border-b border-gray-200 px-6">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 px-5 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
               <BriefcaseBusiness size={21} />
@@ -82,6 +83,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
             <div>
               <h1 className="text-lg font-bold text-gray-800">EMS</h1>
+
               <p className="text-[10px] font-medium tracking-wider text-gray-400">
                 MANAGEMENT SYSTEM
               </p>
@@ -91,7 +93,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
+            className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 lg:hidden"
             aria-label="Close sidebar"
           >
             <X size={20} />
@@ -99,7 +101,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6">
+        <nav className="flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-6">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
             Main Menu
           </p>
@@ -114,14 +116,15 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
                 end={item.path === "/"}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
+                  `flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
                     isActive
                       ? "bg-blue-50 text-blue-700"
                       : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`
                 }
               >
-                <Icon size={20} />
+                <Icon size={20} className="shrink-0" />
+
                 <span>{item.name}</span>
               </NavLink>
             );
@@ -129,7 +132,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         </nav>
 
         {/* Bottom Actions */}
-        <div className="space-y-2 border-t border-gray-200 p-4">
+        <div className="shrink-0 space-y-2 border-t border-gray-200 p-4">
           <button
             type="button"
             disabled

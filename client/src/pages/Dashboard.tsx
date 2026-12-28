@@ -93,7 +93,7 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
+      <div className="flex min-h-[300px] items-center justify-center sm:min-h-[400px]">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
       </div>
     );
@@ -101,7 +101,7 @@ const Dashboard = () => {
 
   if (error || !overview) {
     return (
-      <div className="rounded-xl border border-red-200 bg-white p-8 text-center shadow-sm">
+      <div className="rounded-xl border border-red-200 bg-white p-5 text-center shadow-sm sm:p-8">
         <p className="mb-4 text-sm text-red-600">
           {error || "Dashboard data is unavailable."}
         </p>
@@ -109,7 +109,7 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => void loadDashboard()}
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
           <RefreshCw size={16} />
           Try Again
@@ -119,13 +119,15 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-gray-800 sm:text-2xl">
+            Dashboard
+          </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
             Welcome back! Here is your organization overview.
           </p>
         </div>
@@ -133,15 +135,15 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => void loadDashboard()}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 sm:w-auto"
         >
           <RefreshCw size={17} />
           Refresh
         </button>
       </div>
 
-      {/* Statistics */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Main Statistics */}
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatCard
           title="Total Employees"
           value={overview.employees.total}
@@ -180,25 +182,27 @@ const Dashboard = () => {
       </div>
 
       {/* Additional Statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Active Employees</p>
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:grid-cols-3 sm:gap-4">
+        <div className="min-w-0 rounded-xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
+          <p className="text-xs text-gray-500 sm:text-sm">Active Employees</p>
 
           <h3 className="mt-2 text-2xl font-bold text-green-600">
             {overview.employees.active}
           </h3>
         </div>
 
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Inactive Employees</p>
+        <div className="min-w-0 rounded-xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
+          <p className="text-xs text-gray-500 sm:text-sm">Inactive Employees</p>
 
           <h3 className="mt-2 text-2xl font-bold text-gray-600">
             {overview.employees.inactive}
           </h3>
         </div>
 
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Pending Salary Records</p>
+        <div className="min-w-0 rounded-xl border border-gray-100 bg-white p-4 shadow-sm sm:col-span-2 sm:p-5 lg:col-span-1">
+          <p className="text-xs text-gray-500 sm:text-sm">
+            Pending Salary Records
+          </p>
 
           <h3 className="mt-2 text-2xl font-bold text-yellow-600">
             {overview.payroll.pendingRecords}
@@ -207,14 +211,14 @@ const Dashboard = () => {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-          <div className="mb-5">
-            <h2 className="font-semibold text-gray-800">
+      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2 sm:gap-6">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white p-3 shadow-sm sm:p-5">
+          <div className="mb-3 sm:mb-5">
+            <h2 className="text-sm font-semibold text-gray-800 sm:text-base">
               Employees by Department
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
               Employee distribution across departments.
             </p>
           </div>
@@ -222,13 +226,13 @@ const Dashboard = () => {
           <DepartmentChart data={departments} />
         </div>
 
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-          <div className="mb-5">
-            <h2 className="font-semibold text-gray-800">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white p-3 shadow-sm sm:p-5">
+          <div className="mb-3 sm:mb-5">
+            <h2 className="text-sm font-semibold text-gray-800 sm:text-base">
               Monthly Salary Records
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
               Number of salary records created each month.
             </p>
           </div>
@@ -238,58 +242,73 @@ const Dashboard = () => {
       </div>
 
       {/* Recent Employees */}
-      <div className="rounded-xl border border-gray-100 bg-white shadow-sm">
-        <div className="border-b border-gray-100 p-5">
-          <h2 className="font-semibold text-gray-800">Recent Employees</h2>
+      <div className="min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+        <div className="border-b border-gray-100 p-4 sm:p-5">
+          <h2 className="text-sm font-semibold text-gray-800 sm:text-base">
+            Recent Employees
+          </h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
             Latest employees added to the system.
           </p>
         </div>
 
         {overview.recentEmployees.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-500">
+          <div className="p-6 text-center text-sm text-gray-500 sm:p-8">
             No employees found.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[650px] text-left">
               <thead className="bg-gray-50 text-xs uppercase text-gray-500">
                 <tr>
-                  <th className="px-5 py-4">Employee</th>
-                  <th className="px-5 py-4">Position</th>
-                  <th className="px-5 py-4">Department</th>
-                  <th className="px-5 py-4">Hire Date</th>
-                  <th className="px-5 py-4">Status</th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Employee
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Position
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Department
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Hire Date
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Status
+                  </th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-gray-100">
                 {overview.recentEmployees.map((employee) => (
-                  <tr key={employee._id} className="hover:bg-gray-50">
-                    <td className="px-5 py-4">
-                      <p className="font-medium text-gray-800">
+                  <tr
+                    key={employee._id}
+                    className="transition hover:bg-gray-50"
+                  >
+                    <td className="px-4 py-3 sm:px-5 sm:py-4">
+                      <p className="whitespace-nowrap text-sm font-medium text-gray-800">
                         {employee.firstName} {employee.lastName}
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 whitespace-nowrap text-xs text-gray-500">
                         {employee.email}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {employee.position}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {employee.department?.name || "Unassigned"}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {formatDate(employee.hireDate)}
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusStyle(employee.status)}`}
                       >
@@ -305,60 +324,72 @@ const Dashboard = () => {
       </div>
 
       {/* Recent Leave Requests */}
-      <div className="rounded-xl border border-gray-100 bg-white shadow-sm">
-        <div className="border-b border-gray-100 p-5">
-          <h2 className="font-semibold text-gray-800">Recent Leave Requests</h2>
+      <div className="min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+        <div className="border-b border-gray-100 p-4 sm:p-5">
+          <h2 className="text-sm font-semibold text-gray-800 sm:text-base">
+            Recent Leave Requests
+          </h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
             Latest leave requests submitted by employees.
           </p>
         </div>
 
         {overview.recentLeaves.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-500">
+          <div className="p-6 text-center text-sm text-gray-500 sm:p-8">
             No leave requests found.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[650px] text-left">
               <thead className="bg-gray-50 text-xs uppercase text-gray-500">
                 <tr>
-                  <th className="px-5 py-4">Employee</th>
-                  <th className="px-5 py-4">Leave Type</th>
-                  <th className="px-5 py-4">Start Date</th>
-                  <th className="px-5 py-4">End Date</th>
-                  <th className="px-5 py-4">Status</th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Employee
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Leave Type
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Start Date
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    End Date
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
+                    Status
+                  </th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-gray-100">
                 {overview.recentLeaves.map((leave) => (
-                  <tr key={leave._id} className="hover:bg-gray-50">
-                    <td className="px-5 py-4">
-                      <p className="font-medium text-gray-800">
+                  <tr key={leave._id} className="transition hover:bg-gray-50">
+                    <td className="px-4 py-3 sm:px-5 sm:py-4">
+                      <p className="whitespace-nowrap text-sm font-medium text-gray-800">
                         {leave.employee
                           ? `${leave.employee.firstName} ${leave.employee.lastName}`
                           : "Unknown Employee"}
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 whitespace-nowrap text-xs text-gray-500">
                         {leave.employee?.email || "—"}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {formatLeaveType(leave.leaveType)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {formatDate(leave.startDate)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600 sm:px-5 sm:py-4">
                       {formatDate(leave.endDate)}
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="whitespace-nowrap px-4 py-3 sm:px-5 sm:py-4">
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusStyle(leave.status)}`}
                       >

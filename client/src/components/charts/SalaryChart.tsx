@@ -37,18 +37,23 @@ const SalaryChart = ({ data }: SalaryChartProps) => {
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-72 items-center justify-center text-sm text-gray-500">
+      <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-gray-500 sm:h-72">
         No salary records available.
       </div>
     );
   }
 
   return (
-    <div className="h-72 w-full">
+    <div className="h-64 w-full min-w-0 sm:h-72">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={chartData}
-          margin={{ top: 10, right: 10, left: -15, bottom: 0 }}
+          margin={{
+            top: 10,
+            right: 5,
+            left: -22,
+            bottom: 5,
+          }}
         >
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
 
@@ -56,14 +61,17 @@ const SalaryChart = ({ data }: SalaryChartProps) => {
             dataKey="month"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 10 }}
+            interval="preserveStartEnd"
+            minTickGap={8}
           />
 
           <YAxis
             allowDecimals={false}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 10 }}
+            width={35}
           />
 
           <Tooltip

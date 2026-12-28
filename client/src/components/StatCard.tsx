@@ -26,23 +26,30 @@ const StatCard = ({
   trend,
 }: StatCardProps) => {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
+    <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-slate-500 sm:text-sm">
+            {title}
+          </p>
 
-          <h3 className="mt-3 text-3xl font-bold text-slate-800">{value}</h3>
+          <h3 className="mt-2 break-words text-2xl font-bold text-slate-800 sm:mt-3 sm:text-3xl">
+            {value}
+          </h3>
         </div>
 
-        <div className={`rounded-xl p-3 ${colors[color]}`}>
-          <Icon size={23} />
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${colors[color]}`}
+        >
+          <Icon size={21} className="sm:hidden" />
+          <Icon size={23} className="hidden sm:block" />
         </div>
       </div>
 
-      <div className="mt-5 flex items-center gap-2 text-xs text-slate-400">
+      <div className="mt-4 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 sm:mt-5">
         {trend !== undefined && (
           <span
-            className={`flex items-center gap-1 font-semibold ${
+            className={`inline-flex shrink-0 items-center gap-1 font-semibold ${
               trend >= 0 ? "text-emerald-600" : "text-red-500"
             }`}
           >
@@ -51,7 +58,7 @@ const StatCard = ({
           </span>
         )}
 
-        <span>{description}</span>
+        <span className="min-w-0 break-words">{description}</span>
       </div>
     </div>
   );
